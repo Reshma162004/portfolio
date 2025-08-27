@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reshma — 3D Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f1115;
+      --card:#12151c;
+      --muted:#7b88a8;
+      --brand:#00ffd1;
+      --text:#e6e9ef;
+      --ring:rgba(0,255,209,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 75% -10%, rgba(0,255,209,.15), transparent 60%),
+                  radial-gradient(1000px 600px at -10% 110%, rgba(0,140,255,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+
+    .nav{position:fixed; inset:0 0 auto 0; height:68px; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:0 24px; background:linear-gradient(to bottom, rgba(15,17,21,.85), rgba(15,17,21,.35), transparent); backdrop-filter: blur(6px); border-bottom:1px solid rgba(255,255,255,.06);}
+    .logo{font-weight:700; letter-spacing:.4px}
+    .nav ul{display:flex; gap:18px; list-style:none; margin:0; padding:0}
+    .nav a{padding:10px 12px; border-radius:10px; color:#cfd6e6}
+    .nav a:hover{background:rgba(255,255,255,.06); color:#fff}
+
+    .hero{min-height:100vh; display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center; padding: 96px 24px 48px; max-width:1200px; margin:0 auto}
+    .hero h1{font-size: clamp(36px, 5vw, 62px); line-height:1.05; margin:0 0 16px}
+    .hero p{color:var(--muted); font-size:clamp(16px, 2vw, 18px)}
+    .cta{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; background:var(--brand); color:#00120e; font-weight:700; border:1px solid rgba(0,0,0,.15); box-shadow:0 10px 30px var(--ring)}
+    .btn.secondary{background:#1b2130; color:#d7deef; border:1px solid rgba(255,255,255,.08)}
+    .btn:hover{transform:translateY(-1px)}
+
+    .panel{position:relative; height:min(70vh, 600px); border-radius:18px; overflow:hidden; background:linear-gradient(180deg, #0c111b, #0c111b 40%, #0a0e16); border:1px solid rgba(255,255,255,.06); box-shadow: 0 25px 80px rgba(0,0,0,.4)}
+    .glow{position:absolute; inset:auto -30% -30% -30%; height:60%; filter: blur(70px); background: radial-gradient(closest-side, var(--ring), transparent 70%); opacity:.6; pointer-events:none}
+    .tilt{transform-style: preserve-3d; transition: transform .25s ease}
+
+    section{padding:90px 24px; max-width:1200px; margin:0 auto}
+    h2{font-size: clamp(26px, 4vw, 36px); margin:0 0 16px}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid; grid-template-columns: repeat( auto-fit, minmax(260px, 1fr) ); gap:18px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px; transition: transform .2s ease, box-shadow .2s ease; position:relative; overflow:hidden}
+    .card:hover{transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,.35)}
+    .badge{display:inline-block; font-size:12px; padding:4px 8px; border:1px solid rgba(255,255,255,.14); border-radius:999px; color:#cfe8ff; background:rgba(0,140,255,.08)}
+
+    .reveal{opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1; transform:none}
+
+    footer{padding:60px 24px; color:#9aa6bf; text-align:center}
+
+    @media (max-width: 920px){.hero{grid-template-columns:1fr; gap:40px}.panel{height:58vh}}
+  </style>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="logo">Reshma · Portfolio</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <main class="hero">
+    <div>
+      <h1>Business Intelligence Developer & ML Intern</h1>
+      <p class="muted">I build automated, insight‑driven dashboards and ML prototypes. Let’s turn your data into decisions.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See Projects</a>
+        <a class="btn secondary" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="panel tilt" id="panel3d">
+      <model-viewer id="viewer" src="assets/models/model.glb" alt="3D portfolio hero model" camera-controls auto-rotate interaction-prompt="none" exposure="1.1" shadow-intensity="0.8" style="width:100%; height:100%; background:linear-gradient(180deg,#0a0e16,#09101a);"></model-viewer>
+      <div class="glow" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <section id="about">
+  <h2>About Me</h2>
+  <p>👋 Hi! I'm Reshma, and I specialize in Machine Learning (ML), Artificial Intelligence (AI), and Data Science (DS).</p>
+  <p>🎓 I've completed internships and projects in these areas, gaining hands-on experience with cutting-edge techniques.</p>
+  <p>🧑💻 Passionate about developing intelligent systems and applying data-driven insights to solve complex problems.</p>
+  <p>📊 Skilled in data analysis, model development, and AI-driven solutions to improve decision-making.</p>
+  <p>🌱 Eager to continue learning and contributing to impactful ML/AI projects in the future.</p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul class="muted">
+    <li><strong>Prathyusha Engineering College</strong><br>B.Tech Artificial Intelligence and Data Science - Current GPA: 8.2/10</li>
+    <li><strong>Scared Heart Girls School (HSC)</strong><br>Percentage - 84%</li>
+    <li><strong>Best Matric Hr Sec School (SSC)</strong><br>Percentage - 81.2%</li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid reveal">
+    <div class="card">Python | Tableau | Power BI | SQL | JavaScript</div>
+    <div class="card">Data Modeling</div>
+    <div class="card">Machine Learning</div>
+    <div class="card">Predictive Analytics</div>
+    <div class="card">Data Cleaning</div>
+    <div class="card">Visualization</div>
+    <div class="card">Business Analysis</div>
+  </div>
+</section>
+
+<section id="certificates">
+  <h2>Certificates</h2>
+  <div class="grid reveal">
+    <div class="card">Oracle Certification</div>
+    <div class="card">Microsoft Power BI Training - Infosys</div>
+    <div class="card">AI/ML for GeoData Analysis - ISRO</div>
+    <div class="card">AWS Academy Machine Learning for NLP</div>
+    <div class="card">Big Data Internship - V7 Data Labs</div>
+  </div>
+</section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid reveal">
+      <div class="card">
+        <div class="badge">OCR · NLP · SQL</div>
+        <h3>Handwritten Answer Evaluation</h3>
+        <p class="muted">Extracts answers with OCR, compares using sentence embeddings, stores results in SQL.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Automation</div>
+        <h3>ML Pipeline Autopilot</h3>
+        <p class="muted">Feature selection, dimensionality reduction, model evaluation with tuned search.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Power BI</div>
+        <h3>Business Insights Dashboards</h3>
+        <p class="muted">Automated reports that connect to all your data—focus on what matters.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="muted">Reach me at <a href="mailto:reshma@example.com">reshma@example.com</a></p>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Reshma — Built with HTML, CSS & JavaScript
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }}}, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    const panel = document.getElementById('panel3d');
+    const clamp = (v,min,max)=> Math.min(Math.max(v,min),max);
+    panel.addEventListener('pointermove', (e)=>{
+      const r = panel.getBoundingClientRect();
+      const cx = r.left + r.width/2, cy = r.top + r.height/2;
+      const dx = (e.clientX - cx) / (r.width/2);
+      const dy = (e.clientY - cy) / (r.height/2);
+      const rx = clamp(-dy*6,-8,8), ry = clamp(dx*8,-10,10);
+      panel.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    ['pointerleave','blur'].forEach(evt=> panel.addEventListener(evt, ()=>{panel.style.transform = 'perspective(1200px) rotateX(0) rotateY(0)';}));
+  </script>
+</body>
+</html>
+
+
